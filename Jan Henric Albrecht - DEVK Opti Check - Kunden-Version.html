@@ -3,6 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'">
   <title>DEVK Opti Check – Jan Henric Albrecht</title>
   <style>
     :root{
@@ -226,7 +228,7 @@
         <div class="grid2">
           <div class="field"><label for="job">💼 Berufliche Situation</label><select id="job" data-save><option value="angestellt_buero">Angestellt (Büro / kaufmännisch)</option><option value="angestellt_handwerk">Angestellt (körperlich / Handwerk)</option><option value="deutsche_bahn_ag">Deutsche Bahn AG</option><option value="bahn_nebenbetriebe">Bahn-Nebenbetriebe</option><option value="selbststaendig">Selbstständig / freiberuflich</option><option value="beamter">Beamter / öffentlicher Dienst</option><option value="azubi_student">Auszubildender / Student</option><option value="rentner">Rentner / Pensionär</option></select></div>
           <div class="field"><label for="housing">🏠 Wohnsituation</label><select id="housing" data-save><option value="miete">Zur Miete</option><option value="haus">Eigentum (Haus)</option><option value="wohnung">Eigentum (Wohnung)</option></select></div>
-          <div class="field"><label for="kids">👶 Kinder im Haushalt</label><select id="kids" data-save><option value="0">Keine Kinder</option><option value="1">1 Kind</option><option value="2">2 oder mehr Kinder</option></select></div>
+          <div class="field"><label for="kids">👶 Kinder im Haushalt</label><select id="kids" data-save><option value="0">Keine Kinder</option><option value="1">1 Kind</option><option value="2">2 Kinder</option><option value="3">3 Kinder</option><option value="4">4 Kinder</option><option value="5">5 oder mehr Kinder</option></select></div>
           <div class="field"><label for="vehicles">🚗 Anzahl eigener Autos</label><select id="vehicles" data-save><option value="1">1 Auto</option><option value="2">2 Autos</option><option value="3">3 Autos</option><option value="4">4 Autos</option><option value="5">5 Autos</option><option value="0">Kein eigenes Auto</option></select></div>
           <div class="field"><label for="pets">🐾 Hund / Pferd im Haushalt</label><select id="pets" data-save><option value="none">Kein Hund / Pferd</option><option value="dog">Hund</option><option value="horse">Pferd</option><option value="both">Hund und Pferd</option></select></div>
         </div>
@@ -249,9 +251,11 @@
           <div class="field"><label for="customerMarital">💍 Familienstand</label><select id="customerMarital" data-demo-save><option value="">Bitte auswählen</option><option>Ledig</option><option>Verheiratet</option><option>Lebensgemeinschaft</option><option>Geschieden</option><option>Verwitwet</option></select></div>
           <div id="childrenSection" class="children-section" hidden>
             <div class="demo-subtitle">Kinder (optional)</div>
-            <div class="field"><label>Kind 1</label><div class="children-grid"><input id="child1Name" data-demo-save placeholder="Name"><input id="child1BirthDate" type="date" data-demo-save aria-label="Geburtsdatum Kind 1"></div></div>
-            <div class="field"><label>Kind 2</label><div class="children-grid"><input id="child2Name" data-demo-save placeholder="Name"><input id="child2BirthDate" type="date" data-demo-save aria-label="Geburtsdatum Kind 2"></div></div>
-            <div class="field"><label>Kind 3</label><div class="children-grid"><input id="child3Name" data-demo-save placeholder="Name"><input id="child3BirthDate" type="date" data-demo-save aria-label="Geburtsdatum Kind 3"></div></div>
+            <div class="field" data-child-index="1"><label>🧒 Kind 1</label><div class="children-grid"><input id="child1Name" data-demo-save autocomplete="off" placeholder="Name"><input id="child1BirthDate" type="date" data-demo-save autocomplete="off" aria-label="Geburtsdatum Kind 1"></div></div>
+            <div class="field" data-child-index="2"><label>🧒 Kind 2</label><div class="children-grid"><input id="child2Name" data-demo-save autocomplete="off" placeholder="Name"><input id="child2BirthDate" type="date" data-demo-save autocomplete="off" aria-label="Geburtsdatum Kind 2"></div></div>
+            <div class="field" data-child-index="3"><label>🧒 Kind 3</label><div class="children-grid"><input id="child3Name" data-demo-save autocomplete="off" placeholder="Name"><input id="child3BirthDate" type="date" data-demo-save autocomplete="off" aria-label="Geburtsdatum Kind 3"></div></div>
+            <div class="field" data-child-index="4"><label>🧒 Kind 4</label><div class="children-grid"><input id="child4Name" data-demo-save autocomplete="off" placeholder="Name"><input id="child4BirthDate" type="date" data-demo-save autocomplete="off" aria-label="Geburtsdatum Kind 4"></div></div>
+            <div class="field" data-child-index="5"><label>🧒 Kind 5</label><div class="children-grid"><input id="child5Name" data-demo-save autocomplete="off" placeholder="Name"><input id="child5BirthDate" type="date" data-demo-save autocomplete="off" aria-label="Geburtsdatum Kind 5"></div></div>
           </div>
           <div class="demo-subtitle">Beratung</div>
           <div class="field"><label for="customerDate">📅 Beratungsdatum</label><input id="customerDate" type="date" data-demo-save></div>
@@ -419,21 +423,30 @@
     let toastTimer;
 
     function showToast(message='Eingabe übernommen'){const t=document.getElementById('toast');t.textContent=message;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),1300)}
+    const personalFieldIds=['customerName','customerBirthDate','customerStreet','customerCity','customerPhone','customerEmail','customerProfession','customerEmployer','customerIncome','customerMarital','serviceInterval','advisorWishes','customerGoals',...Array.from({length:5},(_,i)=>[`child${i+1}Name`,`child${i+1}BirthDate`]).flat()];
     function load(){
+      window.name='';
+      document.querySelectorAll('input,textarea,select').forEach(el=>el.setAttribute('autocomplete','off'));
       const date=document.getElementById('customerDate');if(date&&!date.value)date.value=new Date().toISOString().slice(0,10);
       document.body.classList.toggle('dark',state.theme==='dark');setCheckMode(state.profile.checkMode||'quick');syncState(false);updateChildrenVisibility();renderGroups();showPage(1,false)
     }
     function syncState(show=true){for(const el of document.querySelectorAll('[data-save],[data-demo-save]'))state.profile[el.id]=el.value;if(show)showToast()}
+    function clearPersonalData(){
+      for(const id of personalFieldIds){const field=document.getElementById(id);if(field){if(field.tagName==='SELECT')field.selectedIndex=0;else field.value=''}delete state.profile[id]}
+      updateChildrenVisibility(true)
+    }
     function setCheckMode(mode){
-      const personal=mode==='personal';state.profile.checkMode=personal?'personal':'quick';
+      const personal=mode==='personal',wasPersonal=state.profile.checkMode==='personal';
+      if(!personal&&wasPersonal){syncState(false);clearPersonalData();showToast('Persönliche Kundendaten gelöscht')}
+      state.profile.checkMode=personal?'personal':'quick';
       document.getElementById('modePersonal').checked=personal;document.getElementById('modeQuick').checked=!personal;
       document.getElementById('customerDataSection').hidden=!personal;
       if(personal)updateChildrenVisibility();
     }
     function updateChildrenVisibility(clearWhenHidden=false){
-      const section=document.getElementById('childrenSection'),hasKids=Number(document.getElementById('kids')?.value||0)>0;
-      section.hidden=!hasKids;
-      if(!hasKids&&clearWhenHidden){for(let i=1;i<=3;i++){for(const suffix of ['Name','BirthDate']){const id=`child${i}${suffix}`,field=document.getElementById(id);if(field)field.value='';state.profile[id]=''}}}
+      const section=document.getElementById('childrenSection'),count=Math.max(0,Math.min(5,Number(document.getElementById('kids')?.value||0)));
+      section.hidden=count===0;
+      document.querySelectorAll('[data-child-index]').forEach(row=>{const index=Number(row.dataset.childIndex),hidden=index>count;row.hidden=hidden;if(hidden&&clearWhenHidden){for(const suffix of ['Name','BirthDate']){const id=`child${index}${suffix}`,field=document.getElementById(id);if(field)field.value='';delete state.profile[id]}}})
     }
     function showPage(n,update=true){state.page=n;document.querySelectorAll('.screen').forEach((x,i)=>x.classList.toggle('active',i===n-1));if(n===2){renderGroups();updateScore()}if(n===3)renderSummary();if(update)syncState(false);scrollTo({top:0,behavior:'smooth'})}
     function toggleTheme(){state.theme=document.body.classList.toggle('dark')?'dark':'light';syncState(false)}
@@ -456,7 +469,7 @@
     function visibleItems(group){return group.items.filter(([id])=>{const match=id.match(/^kfz(\d+)$/);return !match||Number(match[1])<=vehicleCount()})}
     function activeItemIds(){return groups.flatMap(visibleItems).map(([id])=>id)}
     function itemLabel(id){const base=labels[id]||id,vehicle=state.details[id]?.vehicleName?.trim();return id.startsWith('kfz')&&vehicle?`${base} · ${vehicle}`:base}
-    function renderGroups(){const host=document.getElementById('categoryGrid');host.innerHTML=groups.map(g=>`<article class="category"><h3>${g.title}</h3><div class="status-list">${visibleItems(g).map(([id,name])=>itemHTML(id,name)).join('')}</div></article>`).join('');const hasKids=Number(state.profile.kids||0)>0;for(const id of ['unfall','risikoleben'])document.querySelector(`[data-family="${id}"]`)?.classList.toggle('show',hasKids)}
+    function renderGroups(){const host=document.getElementById('categoryGrid');host.innerHTML=groups.map(g=>`<article class="category"><h3>${g.title}</h3><div class="status-list">${visibleItems(g).map(([id,name])=>itemHTML(id,name)).join('')}</div></article>`).join('');host.querySelectorAll('input,textarea,select').forEach(el=>el.setAttribute('autocomplete','off'));const hasKids=Number(state.profile.kids||0)>0;for(const id of ['unfall','risikoleben'])document.querySelector(`[data-family="${id}"]`)?.classList.toggle('show',hasKids)}
     function itemHTML(id,name){
       const s=state.items[id]||'unchecked',d=state.details[id]||initialDetails()[id],open=!!state.openDetails[id];
       const vehicleField=id.startsWith('kfz')?`<div class="wide"><label>Fahrzeug / amtliches Kennzeichen</label><input value="${escapeHTML(d.vehicleName)}" onchange="updateDetail('${id}','vehicleName',this.value)" placeholder="z. B. VW Golf · TR-AB 123"></div>`:'';
@@ -502,7 +515,7 @@
       const unchecked=activeItemIds().filter(id=>state.items[id]==='unchecked').length,alert=document.getElementById('completionAlert');alert.classList.toggle('show',unchecked>0);alert.textContent=unchecked?`⚠️ Vollständigkeitsprüfung: ${unchecked} Bereich${unchecked===1?' ist':'e sind'} noch nicht bewertet.`:'';
       document.getElementById('autoSummary').textContent=buildSummaryText()
     }
-    function updateNextSteps(){state.nextSteps=[...document.querySelectorAll('.next-step-option input:checked')].map(x=>x.value);const date=document.getElementById('followUpDate').value;if(date)state.profile.followUpDate=date}
+    function updateNextSteps(){state.nextSteps=[...document.querySelectorAll('.next-step-option input:checked')].map(x=>x.value);state.profile.followUpDate=document.getElementById('followUpDate').value||''}
     function buildRadar(){
       const values=groups.map(group=>{
         const rated=visibleItems(group).map(([id])=>state.items[id]).filter(isRated);
@@ -554,12 +567,13 @@
         ['🎂','Geburtsdatum',state.profile.customerBirthDate?formatDate(state.profile.customerBirthDate):''],
         ['📍','Anschrift',[state.profile.customerStreet,state.profile.customerCity].filter(Boolean).join(' · '),'wide'],
         ['📞','Telefon',state.profile.customerPhone],['✉️','E-Mail',state.profile.customerEmail,'wide'],
+        ['📍','Gesprächsort',state.profile.customerPlace,'wide'],
         ['💼','Beruf',state.profile.customerProfession],['🏢','Arbeitgeber',state.profile.customerEmployer],
         ['💶','Einkommen',state.profile.customerIncome],['💍','Familienstand',state.profile.customerMarital],
         ['🔄','Versicherungs-Check',state.profile.serviceInterval],
         ['💬','Wünsche an die Beratung',state.profile.advisorWishes,'wide'],['🌟','Wünsche, Träume und Ziele',state.profile.customerGoals,'wide']
       ].filter(([, ,value])=>value);
-      const children=[];for(let i=1;i<=3;i++){const name=state.profile[`child${i}Name`],birth=state.profile[`child${i}BirthDate`];if(name||birth)children.push({name:name||`Kind ${i}`,birth:birth?formatDate(birth):''})}
+      const children=[];for(let i=1;i<=5;i++){const name=state.profile[`child${i}Name`],birth=state.profile[`child${i}BirthDate`];if(name||birth)children.push({name:name||`Kind ${i}`,birth:birth?formatDate(birth):''})}
       const detailHTML=profileDetails.map(([icon,label,value,size])=>`<div class="print-profile-detail${size?' '+size:''}"><span class="print-profile-icon">${icon}</span><span class="print-profile-copy"><small>${escapeHTML(label)}</small><strong>${escapeHTML(value)}</strong></span></div>`).join('');
       const childrenHTML=children.length?`<div class="print-profile-children"><span class="print-children-title">👨‍👩‍👧‍👦 Kinder der Person</span><span class="print-children-list">${children.map(child=>`<span class="print-child-chip"><b>🧒 ${escapeHTML(child.name)}</b>${child.birth?`<small>Geb. ${escapeHTML(child.birth)}</small>`:''}</span>`).join('')}</span></div>`:'';
       document.getElementById('printCustomerProfile').innerHTML=personalMode?(detailHTML+childrenHTML||'<div class="print-profile-empty">Keine zusätzlichen Angaben erfasst.</div>'):'<div class="print-profile-empty">⚡ Dieser Check wurde ohne personenbezogene Kundendaten durchgeführt.</div>';
@@ -580,7 +594,18 @@
     }
     document.querySelectorAll('[data-save]').forEach(x=>x.addEventListener('change',()=>syncState(false)));
     document.getElementById('kids').addEventListener('change',()=>{syncState(false);updateChildrenVisibility(true)});
-    document.getElementById('vehicles').addEventListener('change',()=>{syncState(false);renderGroups();updateScore()});
+    document.getElementById('vehicles').addEventListener('change',()=>{
+      const previous=vehicleCount();syncState(false);const current=vehicleCount();
+      if(current<previous){for(let i=current+1;i<=5;i++){const id=`kfz${i}`;state.items[id]='unchecked';state.details[id]=initialDetails()[id];delete state.openDetails[id]}}
+      renderGroups();updateScore()
+    });
+    function purgeSensitiveSession(){
+      state={page:1,profile:{checkMode:'quick'},items:initialItems(),details:initialDetails(),openDetails:{},nextSteps:[],theme:'light'};
+      document.querySelectorAll('input,textarea').forEach(el=>{if(el.type==='checkbox'||el.type==='radio')el.checked=false;else el.value=''});
+      document.querySelectorAll('select').forEach(el=>el.selectedIndex=0);
+      window.name=''
+    }
+    window.addEventListener('pagehide',purgeSensitiveSession);
     window.addEventListener('beforeprint',()=>{if(!document.body.classList.contains('print-ready')){syncState(false);buildPrintSheet()}});
     window.addEventListener('DOMContentLoaded',load);
   </script>
