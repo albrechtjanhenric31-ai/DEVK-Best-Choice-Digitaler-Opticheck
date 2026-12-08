@@ -427,6 +427,7 @@
     function load(){
       window.name='';
       document.querySelectorAll('input,textarea,select').forEach(el=>el.setAttribute('autocomplete','off'));
+      const vehicleSelect=document.getElementById('vehicles');vehicleSelect.dataset.previousValue=vehicleSelect.value;
       const date=document.getElementById('customerDate');if(date&&!date.value)date.value=new Date().toISOString().slice(0,10);
       document.body.classList.toggle('dark',state.theme==='dark');setCheckMode(state.profile.checkMode||'quick');syncState(false);updateChildrenVisibility();renderGroups();showPage(1,false)
     }
@@ -454,7 +455,7 @@
       if(!confirm('Kunden-Check wirklich zurücksetzen? Alle Eingaben der aktuellen Sitzung werden gelöscht.'))return;
       state={page:1,profile:{checkMode:'quick'},items:initialItems(),details:initialDetails(),openDetails:{},nextSteps:[],theme:'light'};
       for(const el of document.querySelectorAll('[data-save],[data-demo-save]')){if(el.tagName==='SELECT')el.selectedIndex=0;else el.value='';state.profile[el.id]=el.value}
-      document.getElementById('customerDate').value=new Date().toISOString().slice(0,10);document.getElementById('customerPlace').value='DEVK Agentur Christ · Trier';document.getElementById('demoAdvisor').value='Jan Henric Albrecht';
+      document.getElementById('customerDate').value=new Date().toISOString().slice(0,10);document.getElementById('customerPlace').value='DEVK Agentur Christ · Trier';document.getElementById('demoAdvisor').value='Jan Henric Albrecht';document.getElementById('vehicles').dataset.previousValue=document.getElementById('vehicles').value;
       document.querySelectorAll('.next-step-option input').forEach(x=>x.checked=false);document.getElementById('followUpDate').value='';
       document.body.classList.remove('dark');setCheckMode('quick');updateChildrenVisibility(true);renderGroups();updateScore();showPage(1,false);showToast('Kunden-Check zurückgesetzt')
     }
@@ -594,8 +595,9 @@
     }
     document.querySelectorAll('[data-save]').forEach(x=>x.addEventListener('change',()=>syncState(false)));
     document.getElementById('kids').addEventListener('change',()=>{syncState(false);updateChildrenVisibility(true)});
-    document.getElementById('vehicles').addEventListener('change',()=>{
-      const previous=vehicleCount();syncState(false);const current=vehicleCount();
+    document.getElementById('vehicles').addEventListener('change',function(){
+      const previous=Math.max(0,Math.min(5,Number(this.dataset.previousValue??this.value))),current=Math.max(0,Math.min(5,Number(this.value)));
+      this.dataset.previousValue=String(current);syncState(false);
       if(current<previous){for(let i=current+1;i<=5;i++){const id=`kfz${i}`;state.items[id]='unchecked';state.details[id]=initialDetails()[id];delete state.openDetails[id]}}
       renderGroups();updateScore()
     });
