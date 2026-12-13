@@ -429,14 +429,93 @@
     let state={page:1,profile:{checkMode:'quick'},items:initialItems(),details:initialDetails(),openDetails:{},nextSteps:[],theme:'light'};
     let toastTimer;
 
+    // SEC-001: neutral values contain no data from the previous consultation.
+    const SEC001_BASE_TITLE='DEVK Opti Check – Jan Henric Albrecht';
+    const SEC001_STATIC_VALUES={customerPlace:'DEVK Agentur Christ · Trier',demoAdvisor:'Jan Henric Albrecht'};
+    let sec001PrintPrepared=false,sec001PrintMediaEntered=false;
+    let sec001RestoreTimer,sec001Interaction=0,sec001PageShown=false;
+
+    function setOutputText(values){
+      for(const [id,value] of Object.entries(values))document.getElementById(id).textContent=value;
+    }
+    function emptyOutput(ids){
+      for(const id of ids)document.getElementById(id).replaceChildren();
+    }
+    function clearResultOutput(){
+      emptyOutput(['resultOk','resultGap','resultOutdated','resultNone']);
+      setOutputText({resultProgress:'',completionAlert:'',screenCurrentAnnual:'0,00 €',screenNewAnnual:'0,00 €',screenCurrentCount:'Noch keine Beiträge erfasst',screenNewCount:'Noch keine Vergleichsbeiträge',screenAnnualDifference:'–',autoSummary:'Die Zusammenfassung wird aus den ausgewählten Statusangaben erstellt.'});
+      document.getElementById('completionAlert').classList.remove('show');
+    }
+    function clearPrintOutput(){
+      sec001PrintPrepared=false;sec001PrintMediaEntered=false;
+      document.title=SEC001_BASE_TITLE;
+      document.body.classList.remove('print-ready','print-detailed');
+      emptyOutput(['printProfile','printOk','printGap','printOutdated','printNone','printRadarPoints','printCustomerProfile','printDetailRows','printNextSteps']);
+      setOutputText({printScore:'–',printProgress:'',printDate:'',printCustomerName:'–',printCustomerDate:'–',printAdvisor:SEC001_STATIC_VALUES.demoAdvisor,printAutoSummary:'',printDetailDate:'',printCoverCurrentAnnual:'0,00 €',printCoverNewAnnual:'0,00 €',printCoverDifference:'–',printCurrentAnnual:'0,00 €',printNewAnnual:'0,00 €',printAnnualDifference:'–'});
+      document.getElementById('printRadarShape').setAttribute('points','110,90 110,90 110,90 110,90 110,90');
+      for(const id of ['printOk','printGap','printOutdated','printNone']){
+        const list=document.getElementById(id);
+        list.style.removeProperty('--print-rows');
+        list.closest('.print-result').classList.remove('density-relaxed','density-balanced','density-dense');
+      }
+      const placeholder=document.createElement('div');
+      placeholder.className='print-profile-empty';
+      placeholder.textContent='Keine zusätzlichen Angaben erfasst.';
+      document.getElementById('printCustomerProfile').append(placeholder);
+    }
+    function resetSessionControls(){
+      // Dynamic controls embed values in attributes and textarea text nodes.
+      // Remove their entire host contents, not merely their current values.
+      document.getElementById('categoryGrid').replaceChildren();
+      for(const el of document.querySelectorAll('input,textarea,select')){
+        el.setAttribute('autocomplete','off');
+        if(el.tagName==='SELECT')el.selectedIndex=0;
+        else if(el.type==='checkbox'||el.type==='radio'){
+          el.defaultChecked=el.id==='modeQuick';el.checked=el.defaultChecked;
+        }else{
+          const value=SEC001_STATIC_VALUES[el.id]||'';
+          el.defaultValue=value;el.value=value;
+        }
+      }
+      document.getElementById('customerDate').value=new Date().toISOString().slice(0,10);
+      const vehicles=document.getElementById('vehicles');vehicles.dataset.previousValue=vehicles.value;
+    }
+    function preparePrint(named){
+      clearPrintOutput();
+      try{
+        syncState(false);buildPrintSheet();
+        if(named){
+          const personal=state.profile.checkMode==='personal';
+          const date=personal&&state.profile.customerDate?state.profile.customerDate:new Date().toISOString().slice(0,10);
+          const fileName=personal?(state.profile.customerName||'Kunde'):'Quickcheck';
+          document.title=`Opti-Check_${safeFilePart(fileName)}_${date}`;
+        }
+        document.body.classList.add('print-ready');sec001PrintPrepared=true;
+      }catch(error){clearPrintOutput();throw error}
+    }
+    function handleBeforePrint(){
+      if(!sec001PrintPrepared){preparePrint(false);return}
+      // Refresh from the active session even for repeated native beforeprint events.
+      try{syncState(false);buildPrintSheet()}catch(error){clearPrintOutput();throw error}
+    }
+    function handlePageShow(event){
+      const nav=performance.getEntriesByType('navigation')[0];
+      const restored=event.persisted||nav?.type==='back_forward'||nav?.type==='reload';
+      if(!restored&&(sec001PageShown||sec001Interaction>0)){sec001PageShown=true;return}
+      sec001PageShown=true;
+      purgeSensitiveSession();
+      // History traversal can restore form values after pageshow. Check once more
+      // on the next task, but never erase a newly started user interaction.
+      const interaction=sec001Interaction;
+      sec001RestoreTimer=setTimeout(()=>{
+        if(interaction===sec001Interaction)purgeSensitiveSession();
+      },0);
+    }
+
     function showToast(message='Eingabe übernommen'){const t=document.getElementById('toast');t.textContent=message;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),1300)}
     const personalFieldIds=['customerName','customerBirthDate','customerStreet','customerCity','customerPhone','customerEmail','customerProfession','customerEmployer','customerIncome','customerMarital','serviceInterval','advisorWishes','customerGoals',...Array.from({length:5},(_,i)=>[`child${i+1}Name`,`child${i+1}BirthDate`]).flat()];
     function load(){
-      window.name='';
-      document.querySelectorAll('input,textarea,select').forEach(el=>el.setAttribute('autocomplete','off'));
-      const vehicleSelect=document.getElementById('vehicles');vehicleSelect.dataset.previousValue=vehicleSelect.value;
-      const date=document.getElementById('customerDate');if(date&&!date.value)date.value=new Date().toISOString().slice(0,10);
-      document.body.classList.toggle('dark',state.theme==='dark');setCheckMode(state.profile.checkMode||'quick');syncState(false);updateChildrenVisibility();renderGroups();showPage(1,false)
+      purgeSensitiveSession();showPage(1,false)
     }
     function syncState(show=true){for(const el of document.querySelectorAll('[data-save],[data-demo-save]'))state.profile[el.id]=el.value;if(show)showToast()}
     function clearPersonalData(){
@@ -445,7 +524,7 @@
     }
     function setCheckMode(mode){
       const personal=mode==='personal',wasPersonal=state.profile.checkMode==='personal';
-      if(!personal&&wasPersonal){syncState(false);clearPersonalData();showToast('Persönliche Kundendaten gelöscht')}
+      if(!personal&&wasPersonal){syncState(false);clearPersonalData();clearResultOutput();clearPrintOutput();showToast('Persönliche Kundendaten gelöscht')}
       state.profile.checkMode=personal?'personal':'quick';
       document.getElementById('modePersonal').checked=personal;document.getElementById('modeQuick').checked=!personal;
       document.getElementById('customerDataSection').hidden=!personal;
@@ -460,11 +539,7 @@
     function toggleTheme(){state.theme=document.body.classList.toggle('dark')?'dark':'light';syncState(false)}
     function restart(){
       if(!confirm('Kunden-Check wirklich zurücksetzen? Alle Eingaben der aktuellen Sitzung werden gelöscht.'))return;
-      state={page:1,profile:{checkMode:'quick'},items:initialItems(),details:initialDetails(),openDetails:{},nextSteps:[],theme:'light'};
-      for(const el of document.querySelectorAll('[data-save],[data-demo-save]')){if(el.tagName==='SELECT')el.selectedIndex=0;else el.value='';state.profile[el.id]=el.value}
-      document.getElementById('customerDate').value=new Date().toISOString().slice(0,10);document.getElementById('customerPlace').value='DEVK Agentur Christ · Trier';document.getElementById('demoAdvisor').value='Jan Henric Albrecht';document.getElementById('vehicles').dataset.previousValue=document.getElementById('vehicles').value;
-      document.querySelectorAll('.next-step-option input').forEach(x=>x.checked=false);document.getElementById('followUpDate').value='';
-      document.body.classList.remove('dark');setCheckMode('quick');updateChildrenVisibility(true);renderGroups();updateScore();showPage(1,false);showToast('Kunden-Check zurückgesetzt')
+      purgeSensitiveSession();showPage(1,false);showToast('Kunden-Check zurückgesetzt')
     }
     function profileHint(id){
       const p=state.profile;
@@ -619,11 +694,9 @@
     function hasDetailData(d){return !!(d&&(d.vehicleName||d.coverage||d.deductibleTk||d.deductibleVk||d.insurer||d.contractNumber||d.expiry||d.currentPremium||d.newPremium||d.advantages||d.policy||d.note))}
     function safeFilePart(value){return String(value||'Kunde').trim().replace(/[^a-zA-Z0-9äöüÄÖÜß_-]+/g,'-').replace(/^-+|-+$/g,'')||'Kunde'}
     function printAnalysis(){
-      syncState(false);buildPrintSheet();
-      const oldTitle=document.title,personalMode=state.profile.checkMode==='personal',date=personalMode&&state.profile.customerDate?state.profile.customerDate:new Date().toISOString().slice(0,10),fileName=personalMode?(state.profile.customerName||'Kunde'):'Quickcheck';
-      document.title=`Opti-Check_${safeFilePart(fileName)}_${date}`;document.body.classList.add('print-ready');
-      window.addEventListener('afterprint',()=>{document.title=oldTitle;document.body.classList.remove('print-detailed','print-ready')},{once:true});
-      void document.body.offsetHeight;window.print()
+      preparePrint(true);
+      try{void document.body.offsetHeight;window.print()}
+      catch(error){clearPrintOutput();throw error}
     }
     document.querySelectorAll('[data-save]').forEach(x=>x.addEventListener('change',()=>syncState(false)));
     document.getElementById('kids').addEventListener('change',()=>{syncState(false);updateChildrenVisibility(true)});
@@ -634,13 +707,30 @@
       renderGroups();updateScore()
     });
     function purgeSensitiveSession(){
+      clearTimeout(sec001RestoreTimer);sec001RestoreTimer=undefined;
+      clearTimeout(toastTimer);toastTimer=undefined;
+      const toast=document.getElementById('toast');toast.classList.remove('show');toast.textContent='Eingabe übernommen';
       state={page:1,profile:{checkMode:'quick'},items:initialItems(),details:initialDetails(),openDetails:{},nextSteps:[],theme:'light'};
-      document.querySelectorAll('input,textarea').forEach(el=>{if(el.type==='checkbox'||el.type==='radio')el.checked=false;else el.value=''});
-      document.querySelectorAll('select').forEach(el=>el.selectedIndex=0);
-      window.name=''
+      resetSessionControls();clearResultOutput();clearPrintOutput();
+      window.name='';document.body.classList.remove('dark');
+      setCheckMode('quick');updateChildrenVisibility(true);syncState(false);
+      renderGroups();updateScore();
+      document.querySelectorAll('.screen').forEach((el,i)=>el.classList.toggle('active',i===0));
     }
     window.addEventListener('pagehide',purgeSensitiveSession);
-    window.addEventListener('beforeprint',()=>{if(!document.body.classList.contains('print-ready')){syncState(false);buildPrintSheet()}});
+    window.addEventListener('pageshow',handlePageShow);
+    for(const type of ['pointerdown','keydown','input','change'])document.addEventListener(type,event=>{if(event.isTrusted)sec001Interaction++},true);
+    window.addEventListener('beforeprint',handleBeforePrint);
+    window.addEventListener('afterprint',clearPrintOutput);
+    // Fallback when the browser reports leaving print media. Never use a fixed
+    // timer to erase a report while a non-blocking print dialog may still need it.
+    const sec001PrintMedia=window.matchMedia('print');
+    function handlePrintMedia(event){
+      if(event.matches){sec001PrintMediaEntered=true;return}
+      if(sec001PrintMediaEntered)clearPrintOutput();
+    }
+    if(sec001PrintMedia.addEventListener)sec001PrintMedia.addEventListener('change',handlePrintMedia);
+    else if(sec001PrintMedia.addListener)sec001PrintMedia.addListener(handlePrintMedia);
     window.addEventListener('DOMContentLoaded',load);
   </script>
 </body>
