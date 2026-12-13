@@ -189,6 +189,7 @@
     .print-customer-profile{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.5mm;padding:2.5mm;border-left:1.4mm solid #8cbd1e;border-radius:2mm;background:#f3f8f6}.print-profile-detail{display:flex;align-items:flex-start;gap:1.4mm;min-width:0;padding:1.7mm;border:.2mm solid #dce8e3;border-radius:2mm;background:#fff}.print-profile-detail.wide{grid-column:span 2}.print-profile-icon{display:grid;place-items:center;flex:0 0 5mm;width:5mm;height:5mm;border-radius:50%;background:#e8f4ef;font-size:8pt;line-height:1}.print-profile-copy{min-width:0}.print-profile-copy small{display:block;margin-bottom:.3mm;color:#64748b;font-size:5.5pt;font-weight:700;line-height:1.05}.print-profile-copy strong{display:block;color:#17312a;font-size:7.1pt;line-height:1.22;overflow-wrap:anywhere}.print-profile-children{grid-column:1/-1;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:2mm;padding:1.8mm 2mm;border:.25mm solid #cfe2da;border-radius:2mm;background:#fff}.print-children-title{display:flex;align-items:center;gap:1mm;color:#005b41;font-size:7pt;font-weight:850;white-space:nowrap}.print-children-list{display:flex;flex-wrap:wrap;gap:1.2mm}.print-child-chip{display:flex;align-items:center;gap:1mm;padding:1mm 1.5mm;border:.2mm solid #cfe2da;border-radius:99px;background:#eef8f4;color:#17312a;font-size:6.5pt}.print-child-chip b{font-weight:850}.print-child-chip small{color:#64748b;font-size:5.8pt}.print-profile-empty{grid-column:1/-1;padding:2mm;color:#52665f;font-size:7.5pt}
     @media(max-width:680px){.check-mode-options{grid-template-columns:1fr}}
   </style>
+<style>#sec002FollowUpField[hidden],#sec002PrintPrivacy[hidden]{display:none!important}</style>
 </head>
 <body>
   <section id="page1" class="screen active">
@@ -215,7 +216,7 @@
         <h3 id="checkModeTitle">Welche Variante möchten Sie durchführen?</h3>
         <p>Die Auswahl entscheidet, ob personenbezogene Kundendaten abgefragt werden.</p>
         <div class="check-mode-options">
-          <label class="check-mode-option"><input id="modeQuick" type="radio" name="checkMode" value="quick" checked onchange="setCheckMode('quick')"><span><strong>⚡ Quickcheck ohne Kundendaten</strong><small>Direkt die persönliche Situation und Versicherungsbereiche prüfen – ohne Name, Anschrift oder Kontaktdaten.</small></span></label>
+          <label class="check-mode-option"><input id="modeQuick" type="radio" name="checkMode" value="quick" checked onchange="setCheckMode('quick')"><span><strong>⚡ Datenminimierter Quickcheck</strong><small>Versicherungssituation schnell prüfen – ohne Namen, Kontaktdaten, Vertragsnummern oder amtliche Kfz-Kennzeichen. Angaben können dennoch personenbezogen sein.</small></span></label>
           <label class="check-mode-option"><input id="modePersonal" type="radio" name="checkMode" value="personal" onchange="setCheckMode('personal')"><span><strong>👤 Persönlicher Kundencheck</strong><small>Kundendaten, Beratungswünsche und persönliche Ziele für die ausführliche Übersicht erfassen.</small></span></label>
         </div>
       </section>
@@ -309,7 +310,7 @@
           <label class="next-step-option"><input type="checkbox" value="Bestehende Verträge prüfen" onchange="updateNextSteps()"> Bestehende Verträge prüfen</label>
           <label class="next-step-option"><input type="checkbox" value="Folgetermin vereinbaren" onchange="updateNextSteps()"> Folgetermin vereinbaren</label>
           <label class="next-step-option"><input type="checkbox" value="Derzeit keine weitere Aktion" onchange="updateNextSteps()"> Derzeit keine weitere Aktion</label>
-          <div class="field"><label for="followUpDate">📅 Vorgeschlagener Folgetermin</label><input id="followUpDate" type="date" onchange="updateNextSteps()"></div>
+          <div class="field" id="sec002FollowUpField" hidden><label for="followUpDate">📅 Vorgeschlagener Folgetermin</label><input id="followUpDate" type="date" disabled onchange="updateNextSteps()"></div>
         </div>
         <div class="pdf-controls"><div class="field"><label for="pdfMode">PDF-Darstellung</label><select id="pdfMode"><option value="auto">Automatisch – Detailseiten nur bei Angaben</option><option value="compact">Kompakt – nur Ergebnisübersicht</option><option value="detailed">Ausführlich – alle Detailseiten</option></select></div></div>
       </section>
@@ -335,7 +336,7 @@
         <img class="print-person-photo" src="data:image/jpeg;base64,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" alt="Profilbild von Jan Henric Albrecht" style="object-position:center">
       </aside>
     </header>
-    <div id="printProfile" class="print-profile"></div>
+    <div id="printProfile" class="print-profile"></div><p id="sec002PrintPrivacy" hidden style="font-size:7pt;line-height:1.25;margin:0 0 2mm"></p>
     <div class="print-legend" aria-label="Farblegende"><span class="ok"><i></i>Vorhanden</span><span class="gap"><i></i>Lücke</span><span class="outdated"><i></i>Aktualisierung</span><span class="other"><i></i>Anderer Versicherer</span><span class="none"><i></i>Kein Bedarf</span></div>
     <div class="print-cover-premiums" aria-label="Jahresbeiträge"><div><small>Aktuell pro Jahr</small><strong id="printCoverCurrentAnnual">0,00 €</strong></div><div><small>Neu pro Jahr</small><strong id="printCoverNewAnnual">0,00 €</strong></div><div><small>Mögliche Differenz</small><strong id="printCoverDifference">–</strong></div></div>
     <div class="print-middle">
@@ -425,8 +426,80 @@
     ];
     const labels=Object.fromEntries(groups.flatMap(g=>g.items));
     const initialItems=()=>Object.fromEntries(Object.keys(labels).map(id=>[id,'unchecked']));
-    const initialDetails=()=>Object.fromEntries(Object.keys(labels).map(id=>[id,{vehicleName:'',coverage:'',deductibleTk:'',deductibleVk:'',insurer:'',contractNumber:'',expiry:'',currentPremium:'',currentFrequency:'monthly',newPremium:'',newFrequency:'monthly',advantages:'',policy:'',priority:'normal',note:''}]));
-    let state={page:1,profile:{checkMode:'quick'},items:initialItems(),details:initialDetails(),openDetails:{},nextSteps:[],theme:'light'};
+    const initialDetails=(mode='quick')=>Object.fromEntries(Object.keys(labels).map(id=>[id,createDetailForMode(mode,id)]));
+
+    // SEC-002: one active session; disallowed data is never copied into the destination.
+    const SEC002_PROFILE={job:['angestellt_buero','angestellt_handwerk','deutsche_bahn_ag','bahn_nebenbetriebe','selbststaendig','beamter','azubi_student','rentner'],housing:['miete','haus','wohnung'],kids:['0','1','2','3','4','5'],vehicles:['1','2','3','4','5','0'],pets:['none','dog','horse','both']};
+    const SEC002_INSURERS={devk:'DEVK',other:'Anderer Versicherer',unknown:'Nicht bekannt'};
+    const SEC002_BENEFITS={premium:'Beitragsoptimierung prüfen',coverage:'Leistungsumfang verbessern',sum:'Versicherungssumme überprüfen',deductible:'Selbstbeteiligung anpassen',tariff:'Tarifaktualisierung prüfen',extend:'Versicherungsschutz erweitern',conditions:'Vertragsbedingungen vergleichen'};
+    const SEC002_STEPS=['Angebote erstellen','Unterlagen anfordern','Bestehende Verträge prüfen','Folgetermin vereinbaren','Derzeit keine weitere Aktion'];
+    const SEC002_PRIVACY='Dieser Bericht wurde im datenminimierten Quickcheck erstellt. Der Quickcheck sieht keine Erfassung von Namen, Kontaktdaten, Vertragsnummern oder amtlichen Kfz-Kennzeichen vor. Versicherungs- und Profilinformationen können dennoch personenbezogen sein, wenn sie einer Person zugeordnet werden können.';
+    function createDetailForMode(mode,id){
+      const d={insurer:'',expiry:'',currentPremium:'',currentFrequency:'monthly',newPremium:'',newFrequency:'monthly',advantages:mode==='personal'?'':[],policy:'',priority:'normal'};
+      if(mode==='personal'||id.startsWith('kfz'))Object.assign(d,{coverage:'',deductibleTk:'',deductibleVk:''});
+      if(mode==='personal')Object.assign(d,{vehicleName:'',contractNumber:'',note:''});return d;
+    }
+    function createSessionForMode(mode){return {page:1,profile:{checkMode:mode},items:initialItems(),details:initialDetails(mode),openDetails:{},nextSteps:[],theme:'light'}}
+    function getAllowedProfileFields(mode){return mode==='personal'?[...Object.keys(SEC002_PROFILE),...personalFieldIds,'customerDate','customerPlace','demoAdvisor']:Object.keys(SEC002_PROFILE)}
+    function getAllowedDetailFields(mode,id){return Object.keys(createDetailForMode(mode,id))}
+    function enumValue(value,choices,fallback=''){return typeof value==='string'&&choices.includes(value)?value:fallback}
+    function validDate(value){if(typeof value!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(value))return '';const d=new Date(value+'T00:00:00Z');return Number.isFinite(d.getTime())&&d.toISOString().slice(0,10)===value?value:''}
+    function safeMoney(value){
+      if(typeof value!=='string'&&typeof value!=='number')return '';
+      const raw=String(value).trim();if(!raw)return '';
+      let clean=raw.replace(/\s*€$/,'').trim();
+      if(/^\d{1,3}(?:[ \u00a0\u202f]\d{3})+(?:[.,]\d*)?$/.test(clean))clean=clean.replace(/[ \u00a0\u202f]/g,'');
+      if(!/^(?:\d+(?:[.,]\d*)?|[.,]\d+|\d{1,3}(?:\.\d{3})+(?:,\d*)?|\d{1,3}(?:,\d{3})+(?:\.\d*)?)$/.test(clean))return '';
+      return parseMoney(clean)===null?'':clean;
+    }
+    function validateDetailValue(mode,id,key,value){
+      if(!getAllowedDetailFields(mode,id).includes(key))return undefined;
+      if(mode==='personal')return value;
+      if(['currentPremium','newPremium','deductibleTk','deductibleVk'].includes(key))return safeMoney(value);
+      if(['expiry','policy'].includes(key))return validDate(value);
+      if(['currentFrequency','newFrequency'].includes(key))return enumValue(value,Object.keys(frequencyFactors),'monthly');
+      if(key==='priority')return enumValue(value,['low','normal','high'],'normal');
+      if(key==='coverage')return enumValue(value,['','liability','partial','comprehensive']);
+      if(key==='insurer')return enumValue(value,Object.keys(SEC002_INSURERS));
+      if(key==='advantages')return Array.isArray(value)?[...new Set(value.filter(v=>typeof v==='string'&&Object.hasOwn(SEC002_BENEFITS,v)))]:[];
+      return undefined;
+    }
+    function safeQuickDetail(id,source,sourceMode='quick'){
+      const d=createDetailForMode('quick',id);source=source||{};
+      for(const key of Object.keys(d)){
+        let value=source[key];
+        if(sourceMode==='personal'&&key==='insurer'){const s=typeof value==='string'?value.trim().toLowerCase():'';value=!s?'':s==='devk'?'devk':s==='nicht bekannt'?'unknown':'other'}
+        if(sourceMode==='personal'&&key==='advantages')value=[];
+        d[key]=validateDetailValue('quick',id,key,value);
+      }
+      if(!['partial','comprehensive'].includes(d.coverage)&&'deductibleTk' in d)d.deductibleTk='';
+      if(d.coverage!=='comprehensive'&&'deductibleVk' in d)d.deductibleVk='';return d;
+    }
+    function safeProfile(source){const p={checkMode:'quick'};for(const [id,choices] of Object.entries(SEC002_PROFILE))p[id]=enumValue(source?.[id],choices,choices[0]);return p}
+    function enforceQuickState(){
+      if(state.profile.checkMode!=='quick')return;
+      state.profile=safeProfile(state.profile);
+      const details={},items={},open={};for(const id of Object.keys(labels)){
+        details[id]=safeQuickDetail(id,state.details[id]);items[id]=enumValue(state.items[id],statusOrder,'unchecked');if(state.openDetails[id]===true)open[id]=true;
+      }
+      state.details=details;state.items=items;state.openDetails=open;
+      state.nextSteps=Array.isArray(state.nextSteps)?state.nextSteps.filter(x=>SEC002_STEPS.includes(x)):[];
+    }
+    function benefitText(values){return Array.isArray(values)?values.filter(v=>Object.hasOwn(SEC002_BENEFITS,v)).map(v=>SEC002_BENEFITS[v]).join(' · '):''}
+    function buildTransferSnapshot(mode){
+      const sourceMode=state.profile.checkMode;const next=createSessionForMode(mode);
+      next.profile={...safeProfile(state.profile),checkMode:mode};next.theme=state.theme==='dark'?'dark':'light';
+      for(const id of Object.keys(labels)){
+        if(/^kfz\d+$/.test(id)&&Number(id.slice(3))>Number(next.profile.vehicles))continue;
+        next.items[id]=enumValue(state.items[id],statusOrder,'unchecked');const safe=safeQuickDetail(id,state.details[id],sourceMode);
+        if(mode==='personal'){Object.assign(next.details[id],safe,{insurer:SEC002_INSURERS[safe.insurer]||'',advantages:benefitText(safe.advantages)})}else next.details[id]=safe;
+      }return next;
+    }
+    function quickInsurerHTML(id,value){return `<div class="detail-field"><label>Gesellschaft / Versicherer</label><select onchange="updateDetail('${id}','insurer',this.value)"><option value="">Bitte auswählen</option>${Object.entries(SEC002_INSURERS).map(([v,label])=>`<option value="${v}"${v===value?' selected':''}>${label}</option>`).join('')}</select></div>`}
+    function quickBenefitsHTML(id,values){return `<section class="detail-section"><div class="detail-section-heading"><span>📝</span><div><strong>Vorteile / Verbesserungen</strong><small>Allgemeine Beratungsansätze auswählen</small></div></div><div class="detail-fields">${Object.entries(SEC002_BENEFITS).map(([v,label])=>`<label class="next-step-option"><input type="checkbox"${values?.includes(v)?' checked':''} onchange="updateQuickBenefit('${id}','${v}',this.checked)"> ${label}</label>`).join('')}</div></section>`}
+    function updateQuickBenefit(id,key,checked){if(state.profile.checkMode!=='quick'||!Object.hasOwn(labels,id)||!Object.hasOwn(SEC002_BENEFITS,key))return;const values=new Set(state.details[id].advantages);if(checked)values.add(key);else values.delete(key);updateDetail(id,'advantages',[...values])}
+
+    let state=createSessionForMode('quick');
     let toastTimer;
 
     // SEC-001: neutral values contain no data from the previous consultation.
@@ -448,6 +521,7 @@
     }
     function clearPrintOutput(){
       sec001PrintPrepared=false;sec001PrintMediaEntered=false;
+      const privacy=document.getElementById('sec002PrintPrivacy');privacy.textContent='';privacy.hidden=true;
       document.title=SEC001_BASE_TITLE;
       document.body.classList.remove('print-ready','print-detailed');
       emptyOutput(['printProfile','printOk','printGap','printOutdated','printNone','printRadarPoints','printCustomerProfile','printDetailRows','printNextSteps']);
@@ -467,6 +541,7 @@
       // Dynamic controls embed values in attributes and textarea text nodes.
       // Remove their entire host contents, not merely their current values.
       document.getElementById('categoryGrid').replaceChildren();
+      closeModeDialog();
       for(const el of document.querySelectorAll('input,textarea,select')){
         el.setAttribute('autocomplete','off');
         if(el.tagName==='SELECT')el.selectedIndex=0;
@@ -517,18 +592,55 @@
     function load(){
       purgeSensitiveSession();showPage(1,false)
     }
-    function syncState(show=true){for(const el of document.querySelectorAll('[data-save],[data-demo-save]'))state.profile[el.id]=el.value;if(show)showToast()}
+    function syncState(show=true){
+      const mode=state.profile.checkMode;if(mode==='quick')clearPersonalData();const profile={checkMode:mode};
+      for(const id of getAllowedProfileFields(mode)){
+        const el=document.getElementById(id);if(!el)continue;
+        if(Object.hasOwn(SEC002_PROFILE,id)){const choices=SEC002_PROFILE[id];profile[id]=enumValue(el.value,choices,choices[0]);}
+        else if(id==='demoAdvisor')profile[id]=SEC001_STATIC_VALUES.demoAdvisor;
+        else if(!/^child\d/.test(id)||Number(id.match(/^child(\d)/)[1])<=Number(profile.kids))profile[id]=el.value;
+      }
+      if(mode==='personal')profile.followUpDate=validDate(state.profile.followUpDate);
+      state.profile=profile;enforceQuickState();if(show)showToast();
+    }
     function clearPersonalData(){
-      for(const id of personalFieldIds){const field=document.getElementById(id);if(field){if(field.tagName==='SELECT')field.selectedIndex=0;else field.value=''}delete state.profile[id]}
-      updateChildrenVisibility(true)
+      for(const id of [...personalFieldIds,'customerDate','customerPlace','demoAdvisor']){
+        const el=document.getElementById(id);if(el){if(el.tagName==='SELECT')el.selectedIndex=0;else{const value=SEC001_STATIC_VALUES[id]||'';el.defaultValue=value;el.value=value;}el.setAttribute('autocomplete','off');}delete state.profile[id];
+      }
+      document.getElementById('customerDate').value=new Date().toISOString().slice(0,10);
+      const follow=document.getElementById('followUpDate');follow.defaultValue='';follow.value='';delete state.profile.followUpDate;
+      updateChildrenVisibility(true);
+    }
+    function applyModeUI(mode){
+      const personal=mode==='personal';document.getElementById('modePersonal').checked=personal;document.getElementById('modeQuick').checked=!personal;
+      const section=document.getElementById('customerDataSection');section.hidden=!personal;
+      section.querySelectorAll('input,textarea,select').forEach(el=>{el.disabled=!personal;el.setAttribute('autocomplete','off')});
+      const follow=document.getElementById('followUpDate');follow.disabled=!personal;document.getElementById('sec002FollowUpField').hidden=!personal;
+      if(personal)updateChildrenVisibility();else clearPersonalData();
+    }
+    function closeModeDialog(){const dialog=document.getElementById('sec002ModeDialog');if(dialog){if(dialog.open)dialog.close();dialog.remove();}}
+    function switchCheckMode(mode,retain){
+      if(!['quick','personal'].includes(mode)||mode===state.profile.checkMode)return;
+      closeModeDialog();
+      if(!retain){purgeSensitiveSession();if(mode==='personal'){state=createSessionForMode('personal');applyModeUI('personal');syncState(false);renderGroups();updateScore();}showPage(1,false);return;}
+      syncState(false);const next=buildTransferSnapshot(mode);const theme=next.theme;
+      // SEC-001 clears current/default values, attributes, results and print buffers.
+      clearPersonalData();resetSessionControls();clearResultOutput();clearPrintOutput();window.name='';
+      state=next;for(const id of Object.keys(SEC002_PROFILE))document.getElementById(id).value=state.profile[id];
+      const vehicles=document.getElementById('vehicles');vehicles.dataset.previousValue=vehicles.value;
+      document.body.classList.toggle('dark',theme==='dark');applyModeUI(mode);syncState(false);renderGroups();updateScore();showPage(1,false);
+      showToast(mode==='quick'?'Quickcheck: nicht zugelassene Angaben bereinigt':'Persönlicher Kundencheck: zulässige Analysedaten übernommen');
     }
     function setCheckMode(mode){
-      const personal=mode==='personal',wasPersonal=state.profile.checkMode==='personal';
-      if(!personal&&wasPersonal){syncState(false);clearPersonalData();clearResultOutput();clearPrintOutput();showToast('Persönliche Kundendaten gelöscht')}
-      state.profile.checkMode=personal?'personal':'quick';
-      document.getElementById('modePersonal').checked=personal;document.getElementById('modeQuick').checked=!personal;
-      document.getElementById('customerDataSection').hidden=!personal;
-      if(personal)updateChildrenVisibility();
+      if(!['quick','personal'].includes(mode))return;
+      if(mode===state.profile.checkMode){applyModeUI(mode);return;}
+      // The radio change happened before the confirmation. Restore it until a choice is made.
+      document.getElementById('modePersonal').checked=state.profile.checkMode==='personal';document.getElementById('modeQuick').checked=state.profile.checkMode==='quick';
+      closeModeDialog();const dialog=document.createElement('dialog');dialog.id='sec002ModeDialog';dialog.setAttribute('aria-labelledby','sec002DialogTitle');dialog.style.cssText='max-width:min(90vw,480px);padding:24px;border:1px solid #d6e4df;border-radius:16px;'+(state.theme==='dark'?'background:#18251f;color:#eef6f2;':'');
+      dialog.innerHTML=`<h3 id="sec002DialogTitle">Beratungsmodus wechseln?</h3><p>${mode==='quick'?'Persönliche und nicht zugelassene Vertragsangaben werden aus der laufenden Anwendung entfernt.':'Zulässige Quickcheck-Ergebnisse können für dieselbe Beratung übernommen werden.'}</p><p>Bei einem anderen Kunden immer eine neue Beratung starten.</p><div style="display:grid;gap:8px"><button type="button" class="primary" data-choice="retain">Dieselbe Beratung fortsetzen – zulässige Analysedaten übernehmen</button><button type="button" class="secondary" data-choice="new">Vollständig neue Beratung starten</button><button type="button" class="secondary" data-choice="cancel" autofocus>Abbrechen</button></div>`;
+
+      document.body.append(dialog);dialog.addEventListener('cancel',e=>{e.preventDefault();closeModeDialog()});dialog.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{const choice=b.dataset.choice;closeModeDialog();if(choice!=='cancel')switchCheckMode(mode,choice==='retain')}));
+      if(typeof dialog.showModal==='function')dialog.showModal();else{closeModeDialog();const choice=window.prompt('1 = dieselbe Beratung fortsetzen, 2 = neue Beratung, Abbrechen = unverändert','');if(choice==='1'||choice==='2')switchCheckMode(mode,choice==='1')}
     }
     function updateChildrenVisibility(clearWhenHidden=false){
       const section=document.getElementById('childrenSection'),count=Math.max(0,Math.min(5,Number(document.getElementById('kids')?.value||0)));
@@ -551,7 +663,7 @@
     function vehicleCount(){return Math.max(0,Math.min(5,Number(state.profile.vehicles??document.getElementById('vehicles')?.value??1)))}
     function visibleItems(group){return group.items.filter(([id])=>{const match=id.match(/^kfz(\d+)$/);return !match||Number(match[1])<=vehicleCount()})}
     function activeItemIds(){return groups.flatMap(visibleItems).map(([id])=>id)}
-    function itemLabel(id){const base=labels[id]||id,vehicle=state.details[id]?.vehicleName?.trim();return id.startsWith('kfz')&&vehicle?`${base} · ${vehicle}`:base}
+    function itemLabel(id){const base=labels[id]||id,vehicle=state.profile.checkMode==='personal'?state.details[id]?.vehicleName?.trim():'';return id.startsWith('kfz')&&vehicle?`${base} · ${vehicle}`:base}
     const frequencyFactors={monthly:12,quarterly:4,semiannual:2,annual:1};
     const frequencyLabels={monthly:'monatlich',quarterly:'vierteljährlich',semiannual:'halbjährlich',annual:'jährlich'};
     function parseMoney(value){
@@ -566,20 +678,29 @@
     function formatCurrency(value){return value===null||!Number.isFinite(value)?'–':new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR'}).format(value)}
     function frequencyOptions(selected='monthly'){return Object.entries(frequencyLabels).map(([value,label])=>`<option value="${value}"${selected===value?' selected':''}>${label}</option>`).join('')}
     function premiumTotals(){
+      enforceQuickState();
       const active=new Set(activeItemIds());let current=0,newTotal=0,pairedCurrent=0,pairedNew=0,currentCount=0,newCount=0,pairedCount=0;
       for(const [id,d] of Object.entries(state.details)){if(!active.has(id))continue;const currentAnnual=annualPremium(d.currentPremium,d.currentFrequency),newAnnual=annualPremium(d.newPremium,d.newFrequency);if(currentAnnual!==null){current+=currentAnnual;currentCount++}if(newAnnual!==null){newTotal+=newAnnual;newCount++}if(currentAnnual!==null&&newAnnual!==null){pairedCurrent+=currentAnnual;pairedNew+=newAnnual;pairedCount++}}
       return {current,newTotal,difference:pairedCount?pairedCurrent-pairedNew:null,currentCount,newCount,pairedCount}
     }
     function premiumPreview(value,frequency){const amount=parseMoney(value),annual=annualPremium(value,frequency),frequencyLabel=frequencyLabels[frequency]||'jährlich';return `<span><small>Eingegeben</small><b>${amount===null?'–':`${formatCurrency(amount)} · ${frequencyLabel}`}</b></span><span><small>Jahresbeitrag</small><strong>${formatCurrency(annual)}</strong></span>`}
-    function updatePremium(id,key,value){updateDetail(id,key,value);const d=state.details[id],kind=key.startsWith('current')?'current':'new',preview=document.getElementById(`annual-${kind}-${id}`);if(preview)preview.innerHTML=premiumPreview(d[`${kind}Premium`],d[`${kind}Frequency`])}
-    function renderGroups(){const host=document.getElementById('categoryGrid');host.innerHTML=groups.map(g=>`<article class="category"><h3>${g.title}</h3><div class="status-list">${visibleItems(g).map(([id,name])=>itemHTML(id,name)).join('')}</div></article>`).join('');host.querySelectorAll('input,textarea,select').forEach(el=>el.setAttribute('autocomplete','off'));const hasKids=Number(state.profile.kids||0)>0;for(const id of ['unfall','risikoleben'])document.querySelector(`[data-family="${id}"]`)?.classList.toggle('show',hasKids)}
+    function updatePremium(id,key,value,el){updateDetail(id,key,value,el);const d=state.details[id],kind=key.startsWith('current')?'current':'new',preview=document.getElementById(`annual-${kind}-${id}`);if(preview)preview.innerHTML=premiumPreview(d[`${kind}Premium`],d[`${kind}Frequency`])}
+    function renderGroups(){enforceQuickState();const host=document.getElementById('categoryGrid');host.innerHTML=groups.map(g=>`<article class="category"><h3>${g.title}</h3><div class="status-list">${visibleItems(g).map(([id,name])=>itemHTML(id,name)).join('')}</div></article>`).join('');host.querySelectorAll('input,textarea,select').forEach(el=>el.setAttribute('autocomplete','off'));const hasKids=Number(state.profile.kids||0)>0;for(const id of ['unfall','risikoleben'])document.querySelector(`[data-family="${id}"]`)?.classList.toggle('show',hasKids)}
     function itemHTML(id,name){
-      const s=state.items[id]||'unchecked',d=state.details[id]||initialDetails()[id],open=!!state.openDetails[id];
-      const vehicleField=id.startsWith('kfz')?`<section class="vehicle-contract-block"><div class="vehicle-contract-title">Fahrzeug & Kaskoschutz</div><div class="vehicle-contract-grid"><div><label>Fahrzeug / amtliches Kennzeichen</label><input value="${escapeHTML(d.vehicleName)}" onchange="updateDetail('${id}','vehicleName',this.value)" placeholder="z. B. VW Golf · TR-AB 123"></div><div><label>Deckungsumfang</label><select onchange="updateDetail('${id}','coverage',this.value)"><option value=""${!d.coverage?' selected':''}>Bitte auswählen</option><option value="liability"${d.coverage==='liability'?' selected':''}>Nur Kfz-Haftpflicht</option><option value="partial"${d.coverage==='partial'?' selected':''}>Teilkasko</option><option value="comprehensive"${d.coverage==='comprehensive'?' selected':''}>Vollkasko</option></select></div>${['partial','comprehensive'].includes(d.coverage)?`<div><label>Selbstbeteiligung Teilkasko</label><input value="${escapeHTML(d.deductibleTk)}" oninput="updateDetail('${id}','deductibleTk',this.value)" placeholder="z. B. 150 €"></div>`:''}${d.coverage==='comprehensive'?`<div><label>Selbstbeteiligung Vollkasko</label><input value="${escapeHTML(d.deductibleVk)}" oninput="updateDetail('${id}','deductibleVk',this.value)" placeholder="z. B. 300 €"></div>`:''}</div></section>`:'';
-      return `<div class="status-wrap"><button class="status-item" data-id="${id}" data-status="${s}" onclick="cycleStatus('${id}')"><span><span class="name">${escapeHTML(itemLabel(id))}</span>${['unfall','risikoleben'].includes(id)?`<span class="family" data-family="${id}">Familie besonders beachten</span>`:''}${profileHint(id)}${d.priority==='high'?'<span class="priority-mark">Hohe Priorität</span>':''}</span><span class="badge">${statuses[s].label}</span></button><button type="button" class="detail-toggle" aria-expanded="${open}" aria-controls="details-${id}" onclick="toggleDetails('${id}')"><span class="toggle-icon">${open?'−':'＋'}</span>${open?'Vertragsdetails schließen':'Vertragsdetails öffnen'}</button><div id="details-${id}" class="item-details${open?' open':''}" data-details="${id}"><header class="detail-panel-header"><div><span class="detail-panel-eyebrow">Vertragsübersicht</span><strong>${escapeHTML(itemLabel(id))}</strong></div><span class="detail-status">${statuses[s].label}</span></header>${vehicleField}<section class="detail-section"><div class="detail-section-heading"><span>📄</span><div><strong>Vertragsgrundlagen</strong><small>Versicherer, Vertragsnummer und Ablauf</small></div></div><div class="detail-fields"><div class="detail-field"><label>Gesellschaft / Versicherer</label><input value="${escapeHTML(d.insurer)}" oninput="updateDetail('${id}','insurer',this.value)" placeholder="z. B. DEVK oder Fremdversicherer"></div><div class="detail-field"><label>Vertragsnummer</label><input value="${escapeHTML(d.contractNumber)}" oninput="updateDetail('${id}','contractNumber',this.value)" placeholder="optional"></div><div class="detail-field wide"><label>Vertragsablauf</label><input type="date" value="${escapeHTML(d.expiry)}" oninput="updateDetail('${id}','expiry',this.value)"></div></div></section><section class="detail-section"><div class="detail-section-heading"><span>💶</span><div><strong>Beitrag & Prüfung</strong><small>Zahlungsweise wählen – der Jahresbeitrag wird sofort berechnet</small></div></div><div class="detail-fields"><div class="detail-field"><label>Aktueller Beitrag</label><div class="premium-input-row"><input inputmode="decimal" value="${escapeHTML(d.currentPremium)}" oninput="updatePremium('${id}','currentPremium',this.value)" placeholder="z. B. 54,58"><select aria-label="Zahlungsweise aktueller Beitrag" onchange="updatePremium('${id}','currentFrequency',this.value)">${frequencyOptions(d.currentFrequency)}</select></div><div id="annual-current-${id}" class="annual-preview">${premiumPreview(d.currentPremium,d.currentFrequency)}</div></div><div class="detail-field"><label>Neuer Beitrag</label><div class="premium-input-row"><input inputmode="decimal" value="${escapeHTML(d.newPremium)}" oninput="updatePremium('${id}','newPremium',this.value)" placeholder="z. B. 49,90"><select aria-label="Zahlungsweise neuer Beitrag" onchange="updatePremium('${id}','newFrequency',this.value)">${frequencyOptions(d.newFrequency)}</select></div><div id="annual-new-${id}" class="annual-preview">${premiumPreview(d.newPremium,d.newFrequency)}</div></div><div class="detail-field"><label>Priorität</label><select onchange="updateDetail('${id}','priority',this.value)"><option value="low"${d.priority==='low'?' selected':''}>Nur beobachten</option><option value="normal"${d.priority==='normal'?' selected':''}>Mittelfristig prüfen</option><option value="high"${d.priority==='high'?' selected':''}>Dringend prüfen</option></select></div><div class="detail-field"><label>Prüftermin</label><input type="date" value="${escapeHTML(d.policy)}" oninput="updateDetail('${id}','policy',this.value)"></div></div></section><section class="detail-section"><div class="detail-section-heading"><span>📝</span><div><strong>Beratungsnotizen</strong><small>Vorteile und wichtige Gesprächspunkte festhalten</small></div></div><div class="detail-fields"><div class="detail-field wide"><label>Vorteile / Verbesserungen</label><textarea oninput="updateDetail('${id}','advantages',this.value)" placeholder="Leistungs- oder Beitragsvorteile">${escapeHTML(d.advantages)}</textarea></div><div class="detail-field wide"><label>Gesprächsnotiz</label><textarea oninput="updateDetail('${id}','note',this.value)" placeholder="z. B. Elementarschutz und Versicherungssumme prüfen">${escapeHTML(d.note)}</textarea></div></div></section></div></div>`
+      const personal=state.profile.checkMode==='personal',s=state.items[id]||'unchecked',d=state.details[id]||createDetailForMode(state.profile.checkMode,id),open=!!state.openDetails[id];
+      const vehicleField=id.startsWith('kfz')?`<section class="vehicle-contract-block"><div class="vehicle-contract-title">Fahrzeug & Kaskoschutz</div><div class="vehicle-contract-grid">${personal?`<div><label>Fahrzeug / amtliches Kennzeichen</label><input value="${escapeHTML(d.vehicleName)}" onchange="updateDetail('${id}','vehicleName',this.value)" placeholder="z. B. VW Golf · TR-AB 123"></div>`:''}<div><label>Deckungsumfang</label><select onchange="updateDetail('${id}','coverage',this.value)"><option value=""${!d.coverage?' selected':''}>Bitte auswählen</option><option value="liability"${d.coverage==='liability'?' selected':''}>Nur Kfz-Haftpflicht</option><option value="partial"${d.coverage==='partial'?' selected':''}>Teilkasko</option><option value="comprehensive"${d.coverage==='comprehensive'?' selected':''}>Vollkasko</option></select></div>${['partial','comprehensive'].includes(d.coverage)?`<div><label>Selbstbeteiligung Teilkasko</label><input value="${escapeHTML(d.deductibleTk)}" oninput="updateDetail('${id}','deductibleTk',this.value,this)" placeholder="z. B. 150 €"></div>`:''}${d.coverage==='comprehensive'?`<div><label>Selbstbeteiligung Vollkasko</label><input value="${escapeHTML(d.deductibleVk)}" oninput="updateDetail('${id}','deductibleVk',this.value,this)" placeholder="z. B. 300 €"></div>`:''}</div></section>`:'';
+      return `<div class="status-wrap"><button class="status-item" data-id="${id}" data-status="${s}" onclick="cycleStatus('${id}')"><span><span class="name">${escapeHTML(itemLabel(id))}</span>${['unfall','risikoleben'].includes(id)?`<span class="family" data-family="${id}">Familie besonders beachten</span>`:''}${profileHint(id)}${d.priority==='high'?'<span class="priority-mark">Hohe Priorität</span>':''}</span><span class="badge">${statuses[s].label}</span></button><button type="button" class="detail-toggle" aria-expanded="${open}" aria-controls="details-${id}" onclick="toggleDetails('${id}')"><span class="toggle-icon">${open?'−':'＋'}</span>${open?'Vertragsdetails schließen':'Vertragsdetails öffnen'}</button><div id="details-${id}" class="item-details${open?' open':''}" data-details="${id}"><header class="detail-panel-header"><div><span class="detail-panel-eyebrow">Vertragsübersicht</span><strong>${escapeHTML(itemLabel(id))}</strong></div><span class="detail-status">${statuses[s].label}</span></header>${vehicleField}<section class="detail-section"><div class="detail-section-heading"><span>📄</span><div><strong>Vertragsgrundlagen</strong><small>${personal?'Versicherer, Vertragsnummer und Ablauf':'Versichererkategorie und Ablauf'}</small></div></div><div class="detail-fields">${personal?`<div class="detail-field"><label>Gesellschaft / Versicherer</label><input value="${escapeHTML(d.insurer)}" oninput="updateDetail('${id}','insurer',this.value)" placeholder="z. B. DEVK oder Fremdversicherer"></div>`:quickInsurerHTML(id,d.insurer)}${personal?`<div class="detail-field"><label>Vertragsnummer</label><input value="${escapeHTML(d.contractNumber)}" oninput="updateDetail('${id}','contractNumber',this.value)" placeholder="optional"></div>`:''}<div class="detail-field wide"><label>Vertragsablauf</label><input type="date" value="${escapeHTML(d.expiry)}" oninput="updateDetail('${id}','expiry',this.value)"></div></div></section><section class="detail-section"><div class="detail-section-heading"><span>💶</span><div><strong>Beitrag & Prüfung</strong><small>Zahlungsweise wählen – der Jahresbeitrag wird sofort berechnet</small></div></div><div class="detail-fields"><div class="detail-field"><label>Aktueller Beitrag</label><div class="premium-input-row"><input inputmode="decimal" value="${escapeHTML(d.currentPremium)}" oninput="updatePremium('${id}','currentPremium',this.value,this)" placeholder="z. B. 54,58"><select aria-label="Zahlungsweise aktueller Beitrag" onchange="updatePremium('${id}','currentFrequency',this.value)">${frequencyOptions(d.currentFrequency)}</select></div><div id="annual-current-${id}" class="annual-preview">${premiumPreview(d.currentPremium,d.currentFrequency)}</div></div><div class="detail-field"><label>Neuer Beitrag</label><div class="premium-input-row"><input inputmode="decimal" value="${escapeHTML(d.newPremium)}" oninput="updatePremium('${id}','newPremium',this.value,this)" placeholder="z. B. 49,90"><select aria-label="Zahlungsweise neuer Beitrag" onchange="updatePremium('${id}','newFrequency',this.value)">${frequencyOptions(d.newFrequency)}</select></div><div id="annual-new-${id}" class="annual-preview">${premiumPreview(d.newPremium,d.newFrequency)}</div></div><div class="detail-field"><label>Priorität</label><select onchange="updateDetail('${id}','priority',this.value)"><option value="low"${d.priority==='low'?' selected':''}>Nur beobachten</option><option value="normal"${d.priority==='normal'?' selected':''}>Mittelfristig prüfen</option><option value="high"${d.priority==='high'?' selected':''}>Dringend prüfen</option></select></div><div class="detail-field"><label>Prüftermin</label><input type="date" value="${escapeHTML(d.policy)}" oninput="updateDetail('${id}','policy',this.value)"></div></div></section>${personal?`<section class="detail-section"><div class="detail-section-heading"><span>📝</span><div><strong>Beratungsnotizen</strong><small>Vorteile und wichtige Gesprächspunkte festhalten</small></div></div><div class="detail-fields"><div class="detail-field wide"><label>Vorteile / Verbesserungen</label><textarea oninput="updateDetail('${id}','advantages',this.value)" placeholder="Leistungs- oder Beitragsvorteile">${escapeHTML(d.advantages)}</textarea></div><div class="detail-field wide"><label>Gesprächsnotiz</label><textarea oninput="updateDetail('${id}','note',this.value)" placeholder="z. B. Elementarschutz und Versicherungssumme prüfen">${escapeHTML(d.note)}</textarea></div></div></section>`:quickBenefitsHTML(id,d.advantages)}</div></div>`
     }
     function toggleDetails(id){state.openDetails[id]=!state.openDetails[id];renderGroups();document.querySelector(`[data-details="${id}"]`)?.scrollIntoView({block:'nearest',behavior:'smooth'})}
-    function updateDetail(id,key,value){state.details[id]??=initialDetails()[id];state.details[id][key]=value;if(key==='coverage'){if(!['partial','comprehensive'].includes(value))state.details[id].deductibleTk='';if(value!=='comprehensive')state.details[id].deductibleVk=''}if(key==='priority'||key==='vehicleName'||key==='coverage')renderGroups()}
+    function updateDetail(id,key,value,el){
+      const mode=state.profile.checkMode;if(!Object.hasOwn(labels,id))return;
+      if(!getAllowedDetailFields(mode,id).includes(key)){if(el)el.value='';return;}
+      state.details[id]??=createDetailForMode(mode,id);const validated=validateDetailValue(mode,id,key,value);if(validated===undefined)return;
+      if(mode==='quick'&&['currentPremium','newPremium','deductibleTk','deductibleVk'].includes(key)&&el&&validated===''&&value!=='')el.value='';
+      const d=state.details[id];d[key]=validated;
+      if(key==='coverage'){if(!['partial','comprehensive'].includes(validated))d.deductibleTk='';if(validated!=='comprehensive')d.deductibleVk='';}
+      enforceQuickState();if(key==='priority'||key==='vehicleName'||key==='coverage')renderGroups();
+    }
     function cycleStatus(id){const current=state.items[id]||'unchecked';state.items[id]=statusOrder[(statusOrder.indexOf(current)+1)%statusOrder.length];renderGroups();document.querySelector(`.status-item[data-id="${id}"]`)?.focus({preventScroll:true});updateScore();syncState()}
     function isRated(s){return s&&s!=='unchecked'&&s!=='none'}
     function statusPoints(s){return s==='ok'?1:(s==='outdated'||s==='other')?.5:0}
@@ -603,6 +724,7 @@
     function priorityLabel(value){return value==='high'?'dringend':value==='low'?'beobachten':'mittelfristig'}
     function coverageLabel(value){return value==='comprehensive'?'Vollkasko':value==='partial'?'Teilkasko':value==='liability'?'Nur Kfz-Haftpflicht':''}
     function buildSummaryText(){
+      enforceQuickState();
       const active=new Set(activeItemIds()),counts={ok:0,gap:0,outdated:0,other:0,none:0,unchecked:0};active.forEach(id=>{const s=state.items[id];counts[s]=(counts[s]||0)+1});
       const urgent=Object.entries(state.details).filter(([id,d])=>active.has(id)&&d.priority==='high'&&state.items[id]!=='unchecked').map(([id])=>itemLabel(id).replace(/^\S+\s/,''));
       const personalMode=state.profile.checkMode==='personal',customer=personalMode&&state.profile.customerName?.trim()?`Für ${state.profile.customerName.trim()} `:(personalMode?'Im Gespräch ':'Im Quickcheck ');
@@ -613,6 +735,7 @@
       return text
     }
     function renderSummary(){
+      enforceQuickState();
       document.getElementById('resultProgress').textContent=reviewLabel();const map={ok:'resultOk',gap:'resultGap',outdated:'resultOutdated',other:'resultOutdated',none:'resultNone'};for(const id of Object.values(map))document.getElementById(id).innerHTML='';
       for(const item of activeItemIds()){const status=state.items[item],ul=document.getElementById(map[status]);if(ul){const priority=state.details[item]?.priority==='high'?' · Hohe Priorität':'';ul.insertAdjacentHTML('beforeend',`<li${status==='other'?' class="other-insurer"':''}>${escapeHTML(itemLabel(item))}${status==='other'?' · Anderer Versicherer':''}${priority}</li>`)}}
       for(const id of Object.values(map)){const ul=document.getElementById(id);if(!ul.children.length)ul.innerHTML='<li class="empty">Keine Einträge</li>'}
@@ -620,7 +743,10 @@
       const totals=premiumTotals();document.getElementById('screenCurrentAnnual').textContent=formatCurrency(totals.current);document.getElementById('screenCurrentCount').textContent=totals.currentCount?`${totals.currentCount} Beitrag${totals.currentCount===1?'':'e'} eingerechnet`:'Noch keine Beiträge erfasst';document.getElementById('screenNewAnnual').textContent=formatCurrency(totals.newTotal);document.getElementById('screenNewCount').textContent=totals.newCount?`${totals.newCount} Vergleichsbeitrag${totals.newCount===1?'':'e'} eingerechnet`:'Noch keine Vergleichsbeiträge';document.getElementById('screenAnnualDifference').textContent=formatCurrency(totals.difference);
       document.getElementById('autoSummary').textContent=buildSummaryText()
     }
-    function updateNextSteps(){state.nextSteps=[...document.querySelectorAll('.next-step-option input:checked')].map(x=>x.value);state.profile.followUpDate=document.getElementById('followUpDate').value||''}
+    function updateNextSteps(){
+      state.nextSteps=[...document.querySelectorAll('.next-step-grid .next-step-option input:checked')].map(x=>x.value).filter(x=>SEC002_STEPS.includes(x));
+      const field=document.getElementById('followUpDate');if(state.profile.checkMode==='personal')state.profile.followUpDate=validDate(field.value);else{field.value='';field.defaultValue='';delete state.profile.followUpDate;}
+    }
     function buildRadar(){
       const values=groups.map(group=>{
         const rated=visibleItems(group).map(([id])=>state.items[id]).filter(isRated);
@@ -641,6 +767,7 @@
       }).join('');
     }
     function buildPrintSheet(){
+      syncState(false);enforceQuickState();
       const statusTargets={ok:'printOk',gap:'printGap',outdated:'printOutdated',other:'printOutdated',none:'printNone'};
       for(const target of Object.values(statusTargets))document.getElementById(target).innerHTML='';
       for(const item of activeItemIds()){
@@ -662,13 +789,14 @@
       }
       const pct=calculateScore();document.getElementById('printScore').textContent=scoreLabel(pct);document.getElementById('printProgress').textContent=reviewLabel();buildRadar();
       const profileIds=['job','housing','kids','vehicles','pets'];
-      const personalMode=state.profile.checkMode==='personal';document.getElementById('printProfile').innerHTML=`<span>${personalMode?'Persönlicher Kundencheck':'Quickcheck ohne Kundendaten'}</span>`+profileIds.map(id=>{const el=document.getElementById(id);return `<span>${el.options[el.selectedIndex].text}</span>`}).join('');
+      const personalMode=state.profile.checkMode==='personal';document.getElementById('printProfile').innerHTML=`<span>${personalMode?'Persönlicher Kundencheck':'Datenminimierter Quickcheck'}</span>`+profileIds.map(id=>{const el=document.getElementById(id);return `<span>${el.options[el.selectedIndex].text}</span>`}).join('');
       document.getElementById('printDate').textContent=new Intl.DateTimeFormat('de-DE').format(new Date());
       syncState(false);updateNextSteps();
       const formatDate=value=>value?new Intl.DateTimeFormat('de-DE').format(new Date(value+'T12:00:00')):'–';
-      document.getElementById('printCustomerName').textContent=personalMode?(state.profile.customerName||'Nicht angegeben'):'Quickcheck ohne Kundendaten';
+      document.getElementById('printCustomerName').textContent=personalMode?(state.profile.customerName||'Nicht angegeben'):'Datenminimierter Quickcheck';
       document.getElementById('printCustomerDate').textContent=personalMode?formatDate(state.profile.customerDate):new Intl.DateTimeFormat('de-DE').format(new Date());
       document.getElementById('printAdvisor').textContent=state.profile.demoAdvisor||'Jan Henric Albrecht';
+      const privacy=document.getElementById('sec002PrintPrivacy');privacy.textContent=personalMode?'':SEC002_PRIVACY;privacy.hidden=personalMode;
       const profileDetails=[
         ['🎂','Geburtsdatum',state.profile.customerBirthDate?formatDate(state.profile.customerBirthDate):''],
         ['📍','Anschrift',[state.profile.customerStreet,state.profile.customerCity].filter(Boolean).join(' · '),'wide'],
@@ -682,16 +810,16 @@
       const children=[];for(let i=1;i<=5;i++){const name=state.profile[`child${i}Name`],birth=state.profile[`child${i}BirthDate`];if(name||birth)children.push({name:name||`Kind ${i}`,birth:birth?formatDate(birth):''})}
       const detailHTML=profileDetails.map(([icon,label,value,size])=>`<div class="print-profile-detail${size?' '+size:''}"><span class="print-profile-icon">${icon}</span><span class="print-profile-copy"><small>${escapeHTML(label)}</small><strong>${escapeHTML(value)}</strong></span></div>`).join('');
       const childrenHTML=children.length?`<div class="print-profile-children"><span class="print-children-title">👨‍👩‍👧‍👦 Kinder der Person</span><span class="print-children-list">${children.map(child=>`<span class="print-child-chip"><b>🧒 ${escapeHTML(child.name)}</b>${child.birth?`<small>Geb. ${escapeHTML(child.birth)}</small>`:''}</span>`).join('')}</span></div>`:'';
-      document.getElementById('printCustomerProfile').innerHTML=personalMode?(detailHTML+childrenHTML||'<div class="print-profile-empty">Keine zusätzlichen Angaben erfasst.</div>'):'<div class="print-profile-empty">⚡ Dieser Check wurde ohne personenbezogene Kundendaten durchgeführt.</div>';
+      document.getElementById('printCustomerProfile').innerHTML=personalMode?(detailHTML+childrenHTML||'<div class="print-profile-empty">Keine zusätzlichen Angaben erfasst.</div>'):`<div class="print-profile-empty">⚡ ${escapeHTML(SEC002_PRIVACY)}</div>`;
       document.getElementById('printAutoSummary').textContent=buildSummaryText();document.getElementById('printDetailDate').textContent=new Intl.DateTimeFormat('de-DE').format(new Date());
       const totals=premiumTotals();for(const [id,value] of [['printCoverCurrentAnnual',totals.current],['printCoverNewAnnual',totals.newTotal],['printCoverDifference',totals.difference],['printCurrentAnnual',totals.current],['printNewAnnual',totals.newTotal],['printAnnualDifference',totals.difference]])document.getElementById(id).textContent=formatCurrency(value);
       const fact=(label,value,size='')=>value?`<div class="print-contract-fact${size?' '+size:''}"><small>${escapeHTML(label)}</small><strong>${escapeHTML(value)}</strong></div>`:'';
-      const active=new Set(activeItemIds()),rows=[];for(const [id,d] of Object.entries(state.details)){if(!active.has(id)||(!hasDetailData(d)&&state.items[id]!=='other'&&d.priority!=='high'))continue;const label=itemLabel(id),parts=label.split(' '),icon=parts.shift(),currentAnnual=annualPremium(d.currentPremium,d.currentFrequency),newAnnual=annualPremium(d.newPremium,d.newFrequency);const coverage=[d.coverage?coverageLabel(d.coverage):'',d.deductibleTk?`TK-SB ${d.deductibleTk}`:'',d.deductibleVk?`VK-SB ${d.deductibleVk}`:''].filter(Boolean).join(' · ');const facts=[fact('Versicherer',d.insurer),fact('Vertragsnummer',d.contractNumber),fact('Ablauf',d.expiry?formatDate(d.expiry):''),fact('Fahrzeug & Deckung',[d.vehicleName,coverage].filter(Boolean).join(' · '),'wide'),fact('Aktueller Beitrag',d.currentPremium?`${d.currentPremium} ${frequencyLabels[d.currentFrequency]||'monatlich'} · ${formatCurrency(currentAnnual)} pro Jahr`:''),fact('Neuer Beitrag',d.newPremium?`${d.newPremium} ${frequencyLabels[d.newFrequency]||'monatlich'} · ${formatCurrency(newAnnual)} pro Jahr`:''),fact('Prüftermin',d.policy?formatDate(d.policy):''),fact('Vorteile / Verbesserungen',d.advantages,'wide'),fact('Gesprächsnotiz',d.note,'full')].join('');rows.push(`<article class="print-contract-card"><div class="print-contract-head"><div class="print-contract-title"><span class="icon">${escapeHTML(icon)}</span><span>${escapeHTML(parts.join(' '))}</span></div><div class="print-contract-badges"><span>${escapeHTML(statuses[state.items[id]].label)}</span><span>${escapeHTML(priorityLabel(d.priority))}</span></div></div><div class="print-contract-facts">${facts||fact('Angaben','Keine zusätzlichen Vertragsangaben','full')}</div></article>`)}
+      const active=new Set(activeItemIds()),rows=[];for(const [id,d] of Object.entries(state.details)){if(!active.has(id)||(!hasDetailData(d)&&state.items[id]!=='other'&&d.priority!=='high'))continue;const label=itemLabel(id),parts=label.split(' '),icon=parts.shift(),currentAnnual=annualPremium(d.currentPremium,d.currentFrequency),newAnnual=annualPremium(d.newPremium,d.newFrequency);const coverage=[d.coverage?coverageLabel(d.coverage):'',d.deductibleTk?`TK-SB ${d.deductibleTk}`:'',d.deductibleVk?`VK-SB ${d.deductibleVk}`:''].filter(Boolean).join(' · ');const facts=[fact('Versicherer',personalMode?d.insurer:(SEC002_INSURERS[d.insurer]||'')),fact('Vertragsnummer',d.contractNumber),fact('Ablauf',d.expiry?formatDate(d.expiry):''),fact('Fahrzeug & Deckung',[d.vehicleName,coverage].filter(Boolean).join(' · '),'wide'),fact('Aktueller Beitrag',d.currentPremium?`${d.currentPremium} ${frequencyLabels[d.currentFrequency]||'monatlich'} · ${formatCurrency(currentAnnual)} pro Jahr`:''),fact('Neuer Beitrag',d.newPremium?`${d.newPremium} ${frequencyLabels[d.newFrequency]||'monatlich'} · ${formatCurrency(newAnnual)} pro Jahr`:''),fact('Prüftermin',d.policy?formatDate(d.policy):''),fact('Vorteile / Verbesserungen',personalMode?d.advantages:benefitText(d.advantages),'wide'),fact('Gesprächsnotiz',d.note,'full')].join('');rows.push(`<article class="print-contract-card"><div class="print-contract-head"><div class="print-contract-title"><span class="icon">${escapeHTML(icon)}</span><span>${escapeHTML(parts.join(' '))}</span></div><div class="print-contract-badges"><span>${escapeHTML(statuses[state.items[id]].label)}</span><span>${escapeHTML(priorityLabel(d.priority))}</span></div></div><div class="print-contract-facts">${facts||fact('Angaben','Keine zusätzlichen Vertragsangaben','full')}</div></article>`)}
       document.getElementById('printDetailRows').innerHTML=rows.length?rows.join(''):'<div class="print-contract-empty">Keine zusätzlichen Vertragsdetails erfasst.</div>';
       const steps=[...(state.nextSteps||[])];if(state.profile.followUpDate)steps.push(`Folgetermin: ${formatDate(state.profile.followUpDate)}`);document.getElementById('printNextSteps').innerHTML=(steps.length?steps:['Noch keine nächsten Schritte ausgewählt']).map(x=>`<span>${escapeHTML(x)}</span>`).join('');
       const mode=document.getElementById('pdfMode').value,detailed=mode==='detailed'||(mode==='auto'&&(rows.length>0||steps.length>0));document.body.classList.toggle('print-detailed',detailed)
     }
-    function hasDetailData(d){return !!(d&&(d.vehicleName||d.coverage||d.deductibleTk||d.deductibleVk||d.insurer||d.contractNumber||d.expiry||d.currentPremium||d.newPremium||d.advantages||d.policy||d.note))}
+    function hasDetailData(d){return !!(d&&(d.vehicleName||d.coverage||d.deductibleTk||d.deductibleVk||d.insurer||d.contractNumber||d.expiry||d.currentPremium||d.newPremium||(Array.isArray(d.advantages)?d.advantages.length:d.advantages)||d.policy||d.note))}
     function safeFilePart(value){return String(value||'Kunde').trim().replace(/[^a-zA-Z0-9äöüÄÖÜß_-]+/g,'-').replace(/^-+|-+$/g,'')||'Kunde'}
     function printAnalysis(){
       preparePrint(true);
@@ -703,14 +831,14 @@
     document.getElementById('vehicles').addEventListener('change',function(){
       const previous=Math.max(0,Math.min(5,Number(this.dataset.previousValue??this.value))),current=Math.max(0,Math.min(5,Number(this.value)));
       this.dataset.previousValue=String(current);syncState(false);
-      if(current<previous){for(let i=current+1;i<=5;i++){const id=`kfz${i}`;state.items[id]='unchecked';state.details[id]=initialDetails()[id];delete state.openDetails[id]}}
+      if(current<previous){for(let i=current+1;i<=5;i++){const id=`kfz${i}`;state.items[id]='unchecked';state.details[id]=createDetailForMode(state.profile.checkMode,id);delete state.openDetails[id]}}
       renderGroups();updateScore()
     });
     function purgeSensitiveSession(){
       clearTimeout(sec001RestoreTimer);sec001RestoreTimer=undefined;
       clearTimeout(toastTimer);toastTimer=undefined;
       const toast=document.getElementById('toast');toast.classList.remove('show');toast.textContent='Eingabe übernommen';
-      state={page:1,profile:{checkMode:'quick'},items:initialItems(),details:initialDetails(),openDetails:{},nextSteps:[],theme:'light'};
+      state=createSessionForMode('quick');
       resetSessionControls();clearResultOutput();clearPrintOutput();
       window.name='';document.body.classList.remove('dark');
       setCheckMode('quick');updateChildrenVisibility(true);syncState(false);
